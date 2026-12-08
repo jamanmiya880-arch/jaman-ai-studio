@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JAMAN AI STUDIO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #2a184b, #0c0d16 65%);
+      color: #f8fafc;
+      padding: 18px;
+    }
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      border-radius: 20px;
+      padding: 20px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #7dd3fc; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; }
+    .pill {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    button.lang-btn {
+      background: #38bdf8;
+      color: #061018;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .mode-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active { background: rgba(125, 211, 252, 0.22); border-color: #7dd3fc; }
+    label { display: block; font-size: 13px; margin-bottom: 6px; color: #cbd5e1; }
+    textarea, select, input[type="file"] {
+      width: 100%;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      padding: 12px;
+      font-size: 14px;
+    }
+    .gen-btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #38bdf8, #a855f7);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preview-box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .status { font-size: 13px; color: #86efac; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="brand">JAMAN AI STUDIO</div>
+      <div class="meta">
+        <span class="pill" id="quotaText">Quota: 50 / 50</span>
+        <span class="pill" id="bstClock">BST: --:--:--</span>
+        <button class="lang-btn" id="langToggle" type="button">বাংলা</button>
+      </div>
+    </div>
+
+    <div class="modes">
+      <button class="mode-btn active" id="t2vBtn" type="button">Text to Video</button>
+      <button class="mode-btn" id="i2vBtn" type="button">Image to Video</button>
+    </div>
+
+    <div id="imgWrap" style="display:none;">
+      <label id="imgLabel" for="refImg">Reference Image</label>
+      <input id="refImg" type="file" accept="image/*" />
+    </div>
+
+    <label id="promptLabel" for="promptInput">Prompt</label>
+    <textarea id="promptInput" rows="3" placeholder="Describe your video scene..."></textarea>
+
+    <label id="ratioLabel" for="ratioSelect">Aspect Ratio</label>
+    <select id="ratioSelect">
+      <option value="16:9">16:9 (YouTube)</option>
+      <option value="9:16">9:16 (TikTok / Shorts)</option>
+      <option value="1:1">1:1 (Square)</option>
+    </select>
+
+    <button class="gen-btn" id="genBtn" type="button">Generate Video</button>
+
+    <div class="preview-box">
+      <strong id="previewTitle">Studio Preview</strong>
+      <p id="previewDesc" style="font-size:13px; color:#cbd5e1; margin-top:6px;">
+        Ready on GitHub Pages. Connect your backend/Veo API when ready for live video rendering.
+      </p>
+      <div class="status" id="statusMsg"></div>
+    </div>
+  </div>
+
+  <script>
+    let lang = "en";
+    let mode = "t2v";
+    let quota = 50;
+
+    const ui = {
+      en: {
+        toggle: "বাংলা",
+        t2v: "Text to Video",
+        i2v: "Image to Video",
+        imgLabel: "Reference Image",
+        promptLabel: "Prompt",
+        promptPh: "Describe your video scene...",
+        ratioLabel: "Aspect Ratio",
+        gen: "Generate Video",
+        previewTitle: "Studio Preview",
+        previewDesc: "Ready on GitHub Pages. Connect your backend/Veo API when ready for live video rendering.",
+        done: (q, r) => `Queued (${r}). Remaining today: ${q}/50`
+      },
+      bn: {
+        toggle: "English",
+        t2v: "টেক্সট থেকে ভিডিও",
+        i2v: "ছবি থেকে ভিডিও",
+        imgLabel: "রেফারেন্স ছবি",
+        promptLabel: "প্রম্পট লিখুন",
+        promptPh: "আপনার ভিডিও দৃশ্যের বর্ণনা লিখুন...",
+        ratioLabel: "স্ক্রিন অনুপাত",
+        gen: "ভিডিও তৈরি করুন",
+        previewTitle: "স্টুডিও প্রিভিউ",
+        previewDesc: "GitHub Pages-এ প্রস্তুত। লাইভ ভিডিও রেন্ডারিংয়ের জন্য ব্যাকএন্ড/API যুক্ত করুন।",
+        done: (q, r) => `কিউতে যুক্ত হয়েছে (${r})। আজকের বাকি কোটা: ${q}/50`
+      }
+    };
+
+    function updateClock() {
+      const now = new Date();
+      const bst = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka", hour12: false });
+      document.getElementById("bstClock").textContent = "BST: " + bst;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    function renderLang() {
+      const t = ui[lang];
+      document.getElementById("langToggle").textContent = t.toggle;
+      document.getElementById("t2vBtn").textContent = t.t2v;
+      document.getElementById("i2vBtn").textContent = t.i2v;
+      document.getElementById("imgLabel").textContent = t.imgLabel;
+      document.getElementById("promptLabel").textContent = t.promptLabel;
+      document.getElementById("promptInput").placeholder = t.promptPh;
+      document.getElementById("ratioLabel").textContent = t.ratioLabel;
+      document.getElementById("genBtn").textContent = t.gen;
+      document.getElementById("previewTitle").textContent = t.previewTitle;
+      document.getElementById("previewDesc").textContent = t.previewDesc;
+      document.getElementById("quotaText").textContent = (lang === "bn" ? "কোটা: " : "Quota: ") + `${quota} / 50`;
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "bn" : "en";
+      renderLang();
+    });
+
+    document.getElementById("t2vBtn").addEventListener("click", () => {
+      mode = "t2v";
+      document.getElementById("t2vBtn").classList.add("active");
+      document.getElementById("i2vBtn").classList.remove("active");
+      document.getElementById("imgWrap").style.display = "none";
+    });
+
+    document.getElementById("i2vBtn").addEventListener("click", () => {
+      mode = "i2v";
+      document.getElementById("i2vBtn").classList.add("active");
+      document.getElementById("t2vBtn").classList.remove("active");
+      document.getElementById("imgWrap").style.display = "block";
+    });
+
+    document.getElementById("genBtn").addEventListener("click", () => {
+      if (quota <= 0) return;
+      quota -= 1;
+      const ratio = document.getElementById("ratioSelect").value;
+      renderLang();
+      document.getElementById("statusMsg").textContent = ui[lang].done(quota, ratio);
+    });
+  </script>
+</body>
+</html>
