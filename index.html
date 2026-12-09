@@ -16,189 +16,171 @@
       max-width: 680px;
       margin: 0 auto;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 18px;
     }
-    .top {
+    .top-bar {
       display: flex;
       flex-wrap: wrap;
+      gap: 8px;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    h1 { font-size: 20px; letter-spacing: 0.5px; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .badge, .lang-btn {
+    .badge {
       background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
+      font-size: 13px;
     }
-    .lang-btn { background: #2563eb; border-color: #3b82f6; font-weight: 600; }
-    .modes, .durations {
+    .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 16px;
     }
     .mode-btn, .dur-btn {
-      padding: 11px;
+      padding: 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06);
+      color: #fff;
       font-weight: 600;
       cursor: pointer;
     }
-    .mode-btn.active, .dur-btn.active {
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    .active {
+      background: linear-gradient(135deg, #7c5cff, #4f8cff);
       border-color: transparent;
-      color: #fff;
     }
-    .field { margin-bottom: 14px; }
-    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
-    textarea, select, input[type="text"], input[type="file"] {
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #cbd5e1;
+    }
+    textarea, input, select {
       width: 100%;
+      padding: 12px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255,255,255,0.16);
       background: rgba(10, 12, 22, 0.75);
       color: #fff;
-      padding: 11px 12px;
+      margin-bottom: 14px;
       font-size: 14px;
     }
-    textarea { min-height: 92px; resize: vertical; }
-    #imageBox { display: none; }
-    #previewImg {
-      margin-top: 10px;
-      max-height: 200px;
-      width: 100%;
-      object-fit: cover;
-      border-radius: 12px;
-      display: none;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    textarea { min-height: 90px; resize: vertical; }
+    .dur-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
     .gen-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
-      color: #090d16;
-      font-size: 15px;
+      background: linear-gradient(135deg, #47c1ff, #9b6bff);
+      color: #090b12;
+      font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
+      margin-bottom: 16px;
     }
-    .preview-card {
-      margin-top: 18px;
-      background: rgba(9, 11, 20, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
-      padding: 16px;
+    .preview-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 14px;
     }
-    .preview-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
-    .preview-sub { color: #94a3b8; font-size: 13px; line-height: 1.5; }
     video {
       width: 100%;
-      margin-top: 12px;
       border-radius: 12px;
-      display: none;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-    }
-    .status-log {
       margin-top: 10px;
-      font-size: 12px;
+      background: #000;
+      display: none;
+    }
+    .status {
+      font-size: 13px;
       color: #a5f3fc;
-      white-space: pre-line;
+      margin-top: 8px;
+      white-space: pre-wrap;
       word-break: break-word;
     }
   </style>
 </head>
 <body>
   <div class="app">
-    <div class="top">
-      <h1>JAMAN AI STUDIO</h1>
-      <div class="badges">
+    <div class="top-bar">
+      <h2>JAMAN AI STUDIO</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <span class="badge" id="quotaBadge">Quota: 50 / 50</span>
         <span class="badge" id="clockBadge">BST: --:--:--</span>
-        <button class="lang-btn" id="langBtn" type="button">বাংলা</button>
       </div>
     </div>
 
-    <div class="modes">
-      <button class="mode-btn active" id="ttvBtn" type="button">Text to Video</button>
-      <button class="mode-btn" id="itvBtn" type="button">Image to Video</button>
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="ttvBtn">Text to Video</button>
+      <button type="button" class="mode-btn" id="itvBtn">Image to Video</button>
     </div>
 
-    <div id="imageBox" class="field">
-      <label for="imgInput" id="imgLabel">Reference Image</label>
-      <input type="file" id="imgInput" accept="image/*" />
-      <img id="previewImg" alt="Selected image preview" />
+    <div id="imageArea" style="display:none;">
+      <label for="imageInput">Reference Image (Optional)</label>
+      <input type="file" id="imageInput" accept="image/*" />
     </div>
 
-    <div class="field">
-      <label for="promptInput" id="promptLabel">Prompt</label>
-      <textarea id="promptInput" placeholder="Describe your video scene..."></textarea>
+    <label for="promptInput">Prompt</label>
+    <textarea id="promptInput" placeholder="Describe your video scene..."></textarea>
+
+    <label>Duration</label>
+    <div class="dur-row">
+      <button type="button" class="dur-btn active" data-dur="10">10s</button>
+      <button type="button" class="dur-btn" data-dur="15">15s</button>
     </div>
 
-    <label id="durLabel">Duration</label>
-    <div class="durations">
-      <button class="dur-btn active" data-sec="10" type="button">10s</button>
-      <button class="dur-btn" data-sec="15" type="button">15s</button>
-    </div>
+    <label for="ratioSelect">Aspect Ratio</label>
+    <select id="ratioSelect">
+      <option value="16:9 (YouTube)">16:9 (YouTube)</option>
+      <option value="9:16 (Shorts/TikTok)">9:16 (Shorts/TikTok)</option>
+      <option value="1:1 (Square)">1:1 (Square)</option>
+    </select>
 
-    <div class="field">
-      <label for="ratioSelect" id="ratioLabel">Aspect Ratio</label>
-      <select id="ratioSelect">
-        <option value="16:9">16:9 (YouTube)</option>
-        <option value="9:16">9:16 (TikTok / Shorts)</option>
-        <option value="1:1">1:1 (Square)</option>
-      </select>
-    </div>
+    <label for="apiInput">Real Video API Endpoint</label>
+    <input type="url" id="apiInput" placeholder="https://your-video-api-endpoint" />
 
-    <div class="field">
-      <label for="apiInput" id="apiLabel">API Endpoint (Optional)</label>
-      <input type="text" id="apiInput" placeholder="https://your-video-api.example.com/generate" />
-    </div>
+    <label for="keyInput">API Token / Key (টেস্টিংয়ের জন্য—পাবলিক সাইটে গোপন কি রাখা ঝুঁকিপূর্ণ)</label>
+    <input type="password" id="keyInput" placeholder="Bearer token or API key" />
 
-    <button class="gen-btn" id="genBtn" type="button">Generate Video</button>
+    <button type="button" class="gen-btn" id="generateBtn">Generate Video</button>
 
-    <div class="preview-card">
-      <div class="preview-title" id="previewTitle">Studio Preview</div>
-      <div class="preview-sub" id="previewSub">Ready on GitHub Pages. Upload an image in Image to Video mode, pick 10s or 15s, and connect your API endpoint when ready.</div>
-      <video id="outVideo" controls playsinline></video>
-      <div class="status-log" id="statusLog"></div>
+    <div class="preview-box">
+      <strong>Studio Preview</strong>
+      <p class="status" id="previewSub">API Endpoint এবং Key/Token দিয়ে Generate Video চাপ।</p>
+      <video id="videoPlayer" controls playsinline></video>
+      <div class="status" id="statusLog"></div>
     </div>
   </div>
 
   <script>
-    let mode = "ttv";
-    let duration = 10;
-    let quota = 50;
-    let isBn = false;
-    let selectedImageName = "";
+    let quotaLeft = 50;
+    let mode = "Text to Video";
+    let duration = "10";
 
+    const quotaBadge = document.getElementById("quotaBadge");
+    const clockBadge = document.getElementById("clockBadge");
     const ttvBtn = document.getElementById("ttvBtn");
     const itvBtn = document.getElementById("itvBtn");
-    const imageBox = document.getElementById("imageBox");
-    const imgInput = document.getElementById("imgInput");
-    const previewImg = document.getElementById("previewImg");
+    const imageArea = document.getElementById("imageArea");
+    const imageInput = document.getElementById("imageInput");
     const promptInput = document.getElementById("promptInput");
     const ratioSelect = document.getElementById("ratioSelect");
     const apiInput = document.getElementById("apiInput");
-    const genBtn = document.getElementById("genBtn");
-    const quotaBadge = document.getElementById("quotaBadge");
-    const clockBadge = document.getElementById("clockBadge");
-    const langBtn = document.getElementById("langBtn");
-    const statusLog = document.getElementById("statusLog");
+    const keyInput = document.getElementById("keyInput");
+    const generateBtn = document.getElementById("generateBtn");
     const previewSub = document.getElementById("previewSub");
-    const outVideo = document.getElementById("outVideo");
+    const videoPlayer = document.getElementById("videoPlayer");
+    const statusLog = document.getElementById("statusLog");
 
     function updateClock() {
       const now = new Date();
@@ -209,112 +191,85 @@
     setInterval(updateClock, 1000);
 
     ttvBtn.addEventListener("click", () => {
-      mode = "ttv";
+      mode = "Text to Video";
       ttvBtn.classList.add("active");
       itvBtn.classList.remove("active");
-      imageBox.style.display = "none";
+      imageArea.style.display = "none";
     });
 
     itvBtn.addEventListener("click", () => {
-      mode = "itv";
+      mode = "Image to Video";
       itvBtn.classList.add("active");
       ttvBtn.classList.remove("active");
-      imageBox.style.display = "block";
+      imageArea.style.display = "block";
     });
 
     document.querySelectorAll(".dur-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".dur-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        duration = Number(btn.dataset.sec);
+        duration = btn.dataset.dur;
       });
     });
 
-    imgInput.addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      selectedImageName = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        previewImg.src = reader.result;
-        previewImg.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    });
-
-    langBtn.addEventListener("click", () => {
-      isBn = !isBn;
-      langBtn.textContent = isBn ? "English" : "বাংলা";
-      document.getElementById("imgLabel").textContent = isBn ? "রেফারেন্স ছবি" : "Reference Image";
-      document.getElementById("promptLabel").textContent = isBn ? "প্রম্পট" : "Prompt";
-      document.getElementById("durLabel").textContent = isBn ? "সময়সীমা (Duration)" : "Duration";
-      document.getElementById("ratioLabel").textContent = isBn ? "আসপেক্ট রেশিও" : "Aspect Ratio";
-      document.getElementById("apiLabel").textContent = isBn ? "API এন্ডপয়েন্ট (ঐচ্ছিক)" : "API Endpoint (Optional)";
-      genBtn.textContent = isBn ? "ভিডিও তৈরি করুন" : "Generate Video";
-      promptInput.placeholder = isBn ? "আপনার ভিডিওর দৃশ্য বর্ণনা করুন..." : "Describe your video scene...";
-    });
-
-    genBtn.addEventListener("click", async () => {
+    generateBtn.addEventListener("click", async () => {
       const prompt = promptInput.value.trim();
-      const ratio = ratioSelect.value;
       const endpoint = apiInput.value.trim();
+      const apiKey = keyInput.value.trim();
+      const fileName = imageInput.files && imageInput.files[0] ? imageInput.files[0].name : "";
 
-      if (mode === "itv" && !selectedImageName) {
-        statusLog.textContent = "Image to Video মোডে আগে একটি ছবি সিলেক্ট কর দোস্ত।";
-        return;
-      }
-      if (!prompt) {
-        statusLog.textContent = "আগে প্রম্পট বক্সে দৃশ্যের বর্ণনা লেখ।";
-        return;
-      }
-      if (quota <= 0) {
-        statusLog.textContent = "আজকের ৫০টি কোটা শেষ হয়ে গেছে।";
+      if (!endpoint) {
+        previewSub.textContent = "আসল ভিডিও জেনারেট করতে আগে Video API Endpoint বসা।";
+        statusLog.textContent = "Endpoint খালি আছে।";
         return;
       }
 
-      quota -= 1;
-      quotaBadge.textContent = "Quota: " + quota + " / 50";
-      outVideo.style.display = "none";
-      outVideo.removeAttribute("src");
+      if (quotaLeft > 0) {
+        quotaLeft -= 1;
+        quotaBadge.textContent = "Quota: " + quotaLeft + " / 50";
+      }
 
-      const payload = {
-        mode: mode === "itv" ? "image-to-video" : "text-to-video",
-        duration_seconds: duration,
-        aspect_ratio: ratio,
-        prompt,
-        reference_image: mode === "itv" ? selectedImageName : null
-      };
+      previewSub.textContent = "আসল AI ভিডিও API-তে রিকোয়েস্ট পাঠানো হচ্ছে...";
+      statusLog.textContent = "";
 
-      if (endpoint) {
-        statusLog.textContent = "API-তে রিকোয়েস্ট পাঠানো হচ্ছে...";
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json().catch(() => ({}));
-          const videoUrl = data.video_url || data.url || data.output_url || "";
-          if (videoUrl) {
-            outVideo.src = videoUrl;
-            outVideo.style.display = "block";
-            previewSub.textContent = "ভিডিও রেডি! নিচে প্লে করে দেখ।";
-            statusLog.textContent = "ভিডিও লিংক পাওয়া গেছে: " + videoUrl;
-          } else {
-            previewSub.textContent = "API রেসপন্স পাওয়া গেছে, তবে ভিডিও লিংক পাওয়া যায়নি।";
-            statusLog.textContent = JSON.stringify(data, null, 2);
-          }
-        } catch (err) {
-          statusLog.textContent = "API কানেক্ট করা যায়নি: " + err.message;
+      const headers = { "Content-Type": "application/json" };
+      if (apiKey) {
+        headers["Authorization"] = apiKey.startsWith("Bearer ") ? apiKey : "Bearer " + apiKey;
+      }
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            mode,
+            prompt,
+            duration: Number(duration),
+            aspectRatio: ratioSelect.value,
+            imageName: fileName
+          })
+        });
+        const data = await res.json();
+        const videoUrl =
+          data.videoUrl ||
+          data.video_url ||
+          data.url ||
+          (data.video && data.video.url) ||
+          "";
+
+        if (videoUrl) {
+          videoPlayer.src = videoUrl;
+          videoPlayer.style.display = "block";
+          videoPlayer.load();
+          previewSub.textContent = "API থেকে ভিডিও রেডি হয়েছে! নিচে প্লে করে দেখ।";
+          statusLog.textContent = "Video URL: " + videoUrl;
+        } else {
+          previewSub.textContent = "API রেসপন্স এসেছে, নিচে রেসপন্স ডেটা দেখ:";
+          statusLog.textContent = JSON.stringify(data, null, 2);
         }
-      } else {
-        previewSub.textContent =
-          "Mode: " + payload.mode +
-          " | Duration: " + duration + "s" +
-          " | Ratio: " + ratio +
-          (selectedImageName ? " | Image: " + selectedImageName : "");
-        statusLog.textContent =
-          "এখনো কোনো API Endpoint দেওয়া হয়নি তাই ভিডিও তৈরি হয়নি। পরের ধাপে একটি ভিডিও API লিংক যুক্ত করলে এখানে ভিডিও প্লে হবে।";
+      } catch (err) {
+        previewSub.textContent = "API কানেক্ট করা যায়নি বা CORS/Auth সমস্যা হয়েছে।";
+        statusLog.textContent = err.message;
       }
     });
   </script>
