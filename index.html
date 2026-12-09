@@ -103,11 +103,20 @@
     }
     .preview-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
     .preview-sub { color: #94a3b8; font-size: 13px; line-height: 1.5; }
+    video {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 12px;
+      display: none;
+      background: #000;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
     .status-log {
       margin-top: 10px;
       font-size: 12px;
       color: #a5f3fc;
       white-space: pre-line;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -163,6 +172,7 @@
     <div class="preview-card">
       <div class="preview-title" id="previewTitle">Studio Preview</div>
       <div class="preview-sub" id="previewSub">Ready on GitHub Pages. Upload an image in Image to Video mode, pick 10s or 15s, and connect your API endpoint when ready.</div>
+      <video id="outVideo" controls playsinline></video>
       <div class="status-log" id="statusLog"></div>
     </div>
   </div>
@@ -188,6 +198,7 @@
     const langBtn = document.getElementById("langBtn");
     const statusLog = document.getElementById("statusLog");
     const previewSub = document.getElementById("previewSub");
+    const outVideo = document.getElementById("outVideo");
 
     function updateClock() {
       const now = new Date();
@@ -263,6 +274,8 @@
 
       quota -= 1;
       quotaBadge.textContent = "Quota: " + quota + " / 50";
+      outVideo.style.display = "none";
+      outVideo.removeAttribute("src");
 
       const payload = {
         mode: mode === "itv" ? "image-to-video" : "text-to-video",
@@ -281,8 +294,16 @@
             body: JSON.stringify(payload)
           });
           const data = await res.json().catch(() => ({}));
-          previewSub.textContent = "API রেসপন্স পাওয়া গেছে।";
-          statusLog.textContent = JSON.stringify(data, null, 2);
+          const videoUrl = data.video_url || data.url || data.output_url || "";
+          if (videoUrl) {
+            outVideo.src = videoUrl;
+            outVideo.style.display = "block";
+            previewSub.textContent = "ভিডিও রেডি! নিচে প্লে করে দেখ।";
+            statusLog.textContent = "ভিডিও লিংক পাওয়া গেছে: " + videoUrl;
+          } else {
+            previewSub.textContent = "API রেসপন্স পাওয়া গেছে, তবে ভিডিও লিংক পাওয়া যায়নি।";
+            statusLog.textContent = JSON.stringify(data, null, 2);
+          }
         } catch (err) {
           statusLog.textContent = "API কানেক্ট করা যায়নি: " + err.message;
         }
@@ -293,7 +314,7 @@
           " | Ratio: " + ratio +
           (selectedImageName ? " | Image: " + selectedImageName : "");
         statusLog.textContent =
-          "লোকাল প্রিভিউ রেডি। লাইভ ভিডিও রেন্ডার করতে API Endpoint বক্সে তোর ব্যাকএন্ড/API URL বসা।";
+          "এখনো কোনো API Endpoint দেওয়া হয়নি তাই ভিডিও তৈরি হয়নি। পরের ধাপে একটি ভিডিও API লিংক যুক্ত করলে এখানে ভিডিও প্লে হবে।";
       }
     });
   </script>
