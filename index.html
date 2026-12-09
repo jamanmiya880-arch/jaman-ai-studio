@@ -17,202 +17,284 @@
       margin: 0 auto;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(14px);
       border-radius: 20px;
       padding: 20px;
     }
     .top {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
     }
-    .brand { font-size: 20px; font-weight: 800; letter-spacing: 0.5px; color: #7dd3fc; }
-    .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 12px; }
-    .pill {
+    h1 { font-size: 20px; letter-spacing: 0.5px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge, .lang-btn {
       background: rgba(255, 255, 255, 0.1);
-      padding: 6px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    button.lang-btn {
-      background: #38bdf8;
-      color: #061018;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
       padding: 6px 12px;
       border-radius: 999px;
-      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
     }
-    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .mode-btn {
-      padding: 10px;
+    .lang-btn { background: #2563eb; border-color: #3b82f6; font-weight: 600; }
+    .modes, .durations {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-btn, .dur-btn {
+      padding: 11px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      background: rgba(255, 255, 255, 0.05);
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
       font-weight: 600;
       cursor: pointer;
     }
-    .mode-btn.active { background: rgba(125, 211, 252, 0.22); border-color: #7dd3fc; }
-    label { display: block; font-size: 13px; margin-bottom: 6px; color: #cbd5e1; }
-    textarea, select, input[type="file"] {
-      width: 100%;
-      margin-bottom: 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(0, 0, 0, 0.35);
+    .mode-btn.active, .dur-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-color: transparent;
       color: #fff;
-      padding: 12px;
+    }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin-bottom: 6px; }
+    textarea, select, input[type="text"], input[type="file"] {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(10, 12, 22, 0.75);
+      color: #fff;
+      padding: 11px 12px;
       font-size: 14px;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    #imageBox { display: none; }
+    #previewImg {
+      margin-top: 10px;
+      max-height: 200px;
+      width: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      display: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
     }
     .gen-btn {
       width: 100%;
       padding: 13px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(90deg, #38bdf8, #a855f7);
-      color: #fff;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      color: #090d16;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
+      margin-top: 6px;
     }
-    .preview-box {
+    .preview-card {
       margin-top: 18px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(9, 11, 20, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 16px;
     }
-    .status { font-size: 13px; color: #86efac; margin-top: 8px; }
+    .preview-title { font-weight: 700; margin-bottom: 6px; font-size: 15px; }
+    .preview-sub { color: #94a3b8; font-size: 13px; line-height: 1.5; }
+    .status-log {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #a5f3fc;
+      white-space: pre-line;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top">
-      <div class="brand">JAMAN AI STUDIO</div>
-      <div class="meta">
-        <span class="pill" id="quotaText">Quota: 50 / 50</span>
-        <span class="pill" id="bstClock">BST: --:--:--</span>
-        <button class="lang-btn" id="langToggle" type="button">বাংলা</button>
+      <h1>JAMAN AI STUDIO</h1>
+      <div class="badges">
+        <span class="badge" id="quotaBadge">Quota: 50 / 50</span>
+        <span class="badge" id="clockBadge">BST: --:--:--</span>
+        <button class="lang-btn" id="langBtn" type="button">বাংলা</button>
       </div>
     </div>
 
     <div class="modes">
-      <button class="mode-btn active" id="t2vBtn" type="button">Text to Video</button>
-      <button class="mode-btn" id="i2vBtn" type="button">Image to Video</button>
+      <button class="mode-btn active" id="ttvBtn" type="button">Text to Video</button>
+      <button class="mode-btn" id="itvBtn" type="button">Image to Video</button>
     </div>
 
-    <div id="imgWrap" style="display:none;">
-      <label id="imgLabel" for="refImg">Reference Image</label>
-      <input id="refImg" type="file" accept="image/*" />
+    <div id="imageBox" class="field">
+      <label for="imgInput" id="imgLabel">Reference Image</label>
+      <input type="file" id="imgInput" accept="image/*" />
+      <img id="previewImg" alt="Selected image preview" />
     </div>
 
-    <label id="promptLabel" for="promptInput">Prompt</label>
-    <textarea id="promptInput" rows="3" placeholder="Describe your video scene..."></textarea>
+    <div class="field">
+      <label for="promptInput" id="promptLabel">Prompt</label>
+      <textarea id="promptInput" placeholder="Describe your video scene..."></textarea>
+    </div>
 
-    <label id="ratioLabel" for="ratioSelect">Aspect Ratio</label>
-    <select id="ratioSelect">
-      <option value="16:9">16:9 (YouTube)</option>
-      <option value="9:16">9:16 (TikTok / Shorts)</option>
-      <option value="1:1">1:1 (Square)</option>
-    </select>
+    <label id="durLabel">Duration</label>
+    <div class="durations">
+      <button class="dur-btn active" data-sec="10" type="button">10s</button>
+      <button class="dur-btn" data-sec="15" type="button">15s</button>
+    </div>
+
+    <div class="field">
+      <label for="ratioSelect" id="ratioLabel">Aspect Ratio</label>
+      <select id="ratioSelect">
+        <option value="16:9">16:9 (YouTube)</option>
+        <option value="9:16">9:16 (TikTok / Shorts)</option>
+        <option value="1:1">1:1 (Square)</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="apiInput" id="apiLabel">API Endpoint (Optional)</label>
+      <input type="text" id="apiInput" placeholder="https://your-video-api.example.com/generate" />
+    </div>
 
     <button class="gen-btn" id="genBtn" type="button">Generate Video</button>
 
-    <div class="preview-box">
-      <strong id="previewTitle">Studio Preview</strong>
-      <p id="previewDesc" style="font-size:13px; color:#cbd5e1; margin-top:6px;">
-        Ready on GitHub Pages. Connect your backend/Veo API when ready for live video rendering.
-      </p>
-      <div class="status" id="statusMsg"></div>
+    <div class="preview-card">
+      <div class="preview-title" id="previewTitle">Studio Preview</div>
+      <div class="preview-sub" id="previewSub">Ready on GitHub Pages. Upload an image in Image to Video mode, pick 10s or 15s, and connect your API endpoint when ready.</div>
+      <div class="status-log" id="statusLog"></div>
     </div>
   </div>
 
   <script>
-    let lang = "en";
-    let mode = "t2v";
+    let mode = "ttv";
+    let duration = 10;
     let quota = 50;
+    let isBn = false;
+    let selectedImageName = "";
 
-    const ui = {
-      en: {
-        toggle: "বাংলা",
-        t2v: "Text to Video",
-        i2v: "Image to Video",
-        imgLabel: "Reference Image",
-        promptLabel: "Prompt",
-        promptPh: "Describe your video scene...",
-        ratioLabel: "Aspect Ratio",
-        gen: "Generate Video",
-        previewTitle: "Studio Preview",
-        previewDesc: "Ready on GitHub Pages. Connect your backend/Veo API when ready for live video rendering.",
-        done: (q, r) => `Queued (${r}). Remaining today: ${q}/50`
-      },
-      bn: {
-        toggle: "English",
-        t2v: "টেক্সট থেকে ভিডিও",
-        i2v: "ছবি থেকে ভিডিও",
-        imgLabel: "রেফারেন্স ছবি",
-        promptLabel: "প্রম্পট লিখুন",
-        promptPh: "আপনার ভিডিও দৃশ্যের বর্ণনা লিখুন...",
-        ratioLabel: "স্ক্রিন অনুপাত",
-        gen: "ভিডিও তৈরি করুন",
-        previewTitle: "স্টুডিও প্রিভিউ",
-        previewDesc: "GitHub Pages-এ প্রস্তুত। লাইভ ভিডিও রেন্ডারিংয়ের জন্য ব্যাকএন্ড/API যুক্ত করুন।",
-        done: (q, r) => `কিউতে যুক্ত হয়েছে (${r})। আজকের বাকি কোটা: ${q}/50`
-      }
-    };
+    const ttvBtn = document.getElementById("ttvBtn");
+    const itvBtn = document.getElementById("itvBtn");
+    const imageBox = document.getElementById("imageBox");
+    const imgInput = document.getElementById("imgInput");
+    const previewImg = document.getElementById("previewImg");
+    const promptInput = document.getElementById("promptInput");
+    const ratioSelect = document.getElementById("ratioSelect");
+    const apiInput = document.getElementById("apiInput");
+    const genBtn = document.getElementById("genBtn");
+    const quotaBadge = document.getElementById("quotaBadge");
+    const clockBadge = document.getElementById("clockBadge");
+    const langBtn = document.getElementById("langBtn");
+    const statusLog = document.getElementById("statusLog");
+    const previewSub = document.getElementById("previewSub");
 
     function updateClock() {
       const now = new Date();
       const bst = now.toLocaleTimeString("en-GB", { timeZone: "Asia/Dhaka", hour12: false });
-      document.getElementById("bstClock").textContent = "BST: " + bst;
+      clockBadge.textContent = "BST: " + bst;
     }
     updateClock();
     setInterval(updateClock, 1000);
 
-    function renderLang() {
-      const t = ui[lang];
-      document.getElementById("langToggle").textContent = t.toggle;
-      document.getElementById("t2vBtn").textContent = t.t2v;
-      document.getElementById("i2vBtn").textContent = t.i2v;
-      document.getElementById("imgLabel").textContent = t.imgLabel;
-      document.getElementById("promptLabel").textContent = t.promptLabel;
-      document.getElementById("promptInput").placeholder = t.promptPh;
-      document.getElementById("ratioLabel").textContent = t.ratioLabel;
-      document.getElementById("genBtn").textContent = t.gen;
-      document.getElementById("previewTitle").textContent = t.previewTitle;
-      document.getElementById("previewDesc").textContent = t.previewDesc;
-      document.getElementById("quotaText").textContent = (lang === "bn" ? "কোটা: " : "Quota: ") + `${quota} / 50`;
-    }
-
-    document.getElementById("langToggle").addEventListener("click", () => {
-      lang = lang === "en" ? "bn" : "en";
-      renderLang();
+    ttvBtn.addEventListener("click", () => {
+      mode = "ttv";
+      ttvBtn.classList.add("active");
+      itvBtn.classList.remove("active");
+      imageBox.style.display = "none";
     });
 
-    document.getElementById("t2vBtn").addEventListener("click", () => {
-      mode = "t2v";
-      document.getElementById("t2vBtn").classList.add("active");
-      document.getElementById("i2vBtn").classList.remove("active");
-      document.getElementById("imgWrap").style.display = "none";
+    itvBtn.addEventListener("click", () => {
+      mode = "itv";
+      itvBtn.classList.add("active");
+      ttvBtn.classList.remove("active");
+      imageBox.style.display = "block";
     });
 
-    document.getElementById("i2vBtn").addEventListener("click", () => {
-      mode = "i2v";
-      document.getElementById("i2vBtn").classList.add("active");
-      document.getElementById("t2vBtn").classList.remove("active");
-      document.getElementById("imgWrap").style.display = "block";
+    document.querySelectorAll(".dur-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".dur-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        duration = Number(btn.dataset.sec);
+      });
     });
 
-    document.getElementById("genBtn").addEventListener("click", () => {
-      if (quota <= 0) return;
+    imgInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      selectedImageName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        previewImg.src = reader.result;
+        previewImg.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    langBtn.addEventListener("click", () => {
+      isBn = !isBn;
+      langBtn.textContent = isBn ? "English" : "বাংলা";
+      document.getElementById("imgLabel").textContent = isBn ? "রেফারেন্স ছবি" : "Reference Image";
+      document.getElementById("promptLabel").textContent = isBn ? "প্রম্পট" : "Prompt";
+      document.getElementById("durLabel").textContent = isBn ? "সময়সীমা (Duration)" : "Duration";
+      document.getElementById("ratioLabel").textContent = isBn ? "আসপেক্ট রেশিও" : "Aspect Ratio";
+      document.getElementById("apiLabel").textContent = isBn ? "API এন্ডপয়েন্ট (ঐচ্ছিক)" : "API Endpoint (Optional)";
+      genBtn.textContent = isBn ? "ভিডিও তৈরি করুন" : "Generate Video";
+      promptInput.placeholder = isBn ? "আপনার ভিডিওর দৃশ্য বর্ণনা করুন..." : "Describe your video scene...";
+    });
+
+    genBtn.addEventListener("click", async () => {
+      const prompt = promptInput.value.trim();
+      const ratio = ratioSelect.value;
+      const endpoint = apiInput.value.trim();
+
+      if (mode === "itv" && !selectedImageName) {
+        statusLog.textContent = "Image to Video মোডে আগে একটি ছবি সিলেক্ট কর দোস্ত।";
+        return;
+      }
+      if (!prompt) {
+        statusLog.textContent = "আগে প্রম্পট বক্সে দৃশ্যের বর্ণনা লেখ।";
+        return;
+      }
+      if (quota <= 0) {
+        statusLog.textContent = "আজকের ৫০টি কোটা শেষ হয়ে গেছে।";
+        return;
+      }
+
       quota -= 1;
-      const ratio = document.getElementById("ratioSelect").value;
-      renderLang();
-      document.getElementById("statusMsg").textContent = ui[lang].done(quota, ratio);
+      quotaBadge.textContent = "Quota: " + quota + " / 50";
+
+      const payload = {
+        mode: mode === "itv" ? "image-to-video" : "text-to-video",
+        duration_seconds: duration,
+        aspect_ratio: ratio,
+        prompt,
+        reference_image: mode === "itv" ? selectedImageName : null
+      };
+
+      if (endpoint) {
+        statusLog.textContent = "API-তে রিকোয়েস্ট পাঠানো হচ্ছে...";
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          previewSub.textContent = "API রেসপন্স পাওয়া গেছে।";
+          statusLog.textContent = JSON.stringify(data, null, 2);
+        } catch (err) {
+          statusLog.textContent = "API কানেক্ট করা যায়নি: " + err.message;
+        }
+      } else {
+        previewSub.textContent =
+          "Mode: " + payload.mode +
+          " | Duration: " + duration + "s" +
+          " | Ratio: " + ratio +
+          (selectedImageName ? " | Image: " + selectedImageName : "");
+        statusLog.textContent =
+          "লোকাল প্রিভিউ রেডি। লাইভ ভিডিও রেন্ডার করতে API Endpoint বক্সে তোর ব্যাকএন্ড/API URL বসা।";
+      }
     });
   </script>
 </body>
